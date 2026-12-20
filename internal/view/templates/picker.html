@@ -1,0 +1,77 @@
+{{define "source_picker"}}
+<section class="picker-panel">
+	<h2 class="section-title">Vali Facebooki arhiivi kaust või ZIP-fail</h2>
+	<p class="section-hint">
+		Otsi üles lahtipakitud kaust <code>your_facebook_activity</code> (või seda sisaldav kaust) või Facebooki <code>.zip</code> arhiiv — näiteks kaustast <strong>Allalaadimised</strong>.
+	</p>
+
+	{{- if .Error}}
+	<div class="alert">{{.Error}}</div>
+	{{- end}}
+
+	{{- if .QuickLinks}}
+	<div class="quick-links">
+		{{- range .QuickLinks}}
+		<a class="nav-btn" href="{{.URL}}">{{.Label}}</a>
+		{{- end}}
+	</div>
+	{{- end}}
+
+	<form class="path-form" method="POST" action="/allikas">
+		<label class="path-label">
+			Kausta või ZIP-faili tee
+			<input type="text" name="path" value="{{.CurrentDir}}" placeholder="/tee/kaustani/või/arhiiv.zip">
+		</label>
+		<button type="submit">Ava asukoht</button>
+	</form>
+
+	<div class="dir-toolbar">
+		<div class="dir-path">
+			<span class="dir-path-label">Praegune kaust:</span>
+			<code>{{.CurrentDir}}</code>
+		</div>
+		<div class="dir-actions">
+			{{- if .ParentURL}}
+			<a class="nav-btn" href="{{.ParentURL}}">↑ Üles</a>
+			{{- end}}
+			{{- if .CanSelectCurrent}}
+			<form class="inline-form" method="POST" action="/allikas">
+				<input type="hidden" name="path" value="{{.CurrentDir}}">
+				<button type="submit">Vali see kaust</button>
+			</form>
+			{{- end}}
+		</div>
+	</div>
+
+	<ul class="entry-list">
+		{{- range .Entries}}
+		<li class="entry-row{{if or .IsFacebookDir .IsZip}} entry-highlight{{end}}">
+			{{- if .IsDir}}
+			<a class="entry-name" href="{{.OpenURL}}">[Kaust] {{.Name}}</a>
+			<div class="entry-actions">
+				{{- if .IsFacebookDir}}
+				<span class="entry-badge">FB arhiiv</span>
+				<form class="inline-form" method="POST" action="/allikas">
+					<input type="hidden" name="path" value="{{.Path}}">
+					<button type="submit">Vali</button>
+				</form>
+				{{- else}}
+				<a class="nav-btn" href="{{.OpenURL}}">Ava</a>
+				{{- end}}
+			</div>
+			{{- else if .IsZip}}
+			<span class="entry-name">[ZIP] {{.Name}}</span>
+			<div class="entry-actions">
+				<form class="inline-form" method="POST" action="/allikas">
+					<input type="hidden" name="path" value="{{.Path}}">
+					<button type="submit">Vali ZIP</button>
+				</form>
+			</div>
+			{{- end}}
+		</li>
+		{{- else}}
+		<li class="entry-empty">Selles kaustas ei leidu alamkaustu ega ZIP-faile.</li>
+		{{- end}}
+	</ul>
+</section>
+{{end}}

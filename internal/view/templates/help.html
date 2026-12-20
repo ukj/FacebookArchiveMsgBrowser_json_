@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Abi — FB Sõnumite Otsing</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+	<header class="top-bar">
+		<div class="top-brand">
+			<a class="brand-title" href="/">FB Sõnumite Otsing</a>
+		</div>
+		<nav class="top-nav">
+			<a class="nav-btn" href="/">← Tagasi otsingusse</a>
+			<a class="nav-btn" href="/allikas">Vali allikas</a>
+		</nav>
+	</header>
+
+	<article class="help-panel">
+		<h1>Abi ja juhend</h1>
+
+		<section class="help-section">
+			<h2>1. Programmi ja arhiivi paigutamine või liigutamine mujale</h2>
+			<p>
+				<strong>fbMessages</strong> on iseseisev üksik programmifail — see ei vaja paigaldamist ega süsteemseid muudatusi.
+				Võid nii programmi kui ka oma Facebooki andmete arhiivi vabalt liigutada ükskõik kuhu (näiteks kausta <code>Dokumendid/FB-arhiiv</code>, teisele kettale või USB-mälupulgale).
+			</p>
+			<ul class="help-list">
+				<li><strong>Kõige mugavam paigutus (kõrvuti):</strong> tõsta <code>fbMessages</code> (Windowsis <code>fbMessages.exe</code>) samasse kausta, kus asub lahtipakitud kaust <code>your_facebook_activity</code> või Facebooki <code>.zip</code> arhiiv. Käivitamisel avab programm selle automaatselt.</li>
+				<li><strong>Kui failid on eraldi (nt Allalaadimistes):</strong> kui programm ei leia arhiivi enda kõrvalt, ilmub hoiatus ja kaustavalija. Saad nupu <strong>Vali allikas</strong> kaudu alati näidata, kus kaust või <code>.zip</code> fail asub.</li>
+				<li><strong>Praegune programmi kaust:</strong> <code>{{.AppDir}}</code></li>
+				{{- if .Source.Ready}}
+				<li><strong>Hetkel avatud arhiiv:</strong> <code>{{.Source.Path}}</code></li>
+				{{- end}}
+			</ul>
+		</section>
+
+		<section class="help-section">
+			<h2>2. Lahtipakitud kaust või ZIP-fail?</h2>
+			<p>
+				Programm oskab lugeda mõlemat — nii lahtipakitud <code>your_facebook_activity</code> kausta kui ka otse Facebooki JSON-vormingus <code>.zip</code> arhiivi.
+			</p>
+			<ul class="help-list">
+				<li><strong>Lahtipakitud kaust (soovitatav):</strong> parim valik, kui soovid vaadata ja kerida videoid, pääseda ligi kõikidele piltidele eraldi failidena või kui Facebook jagas ekspordi mitmeks <code>.zip</code> failiks (sel juhul paki kõik osad ühte kausta kokku).</li>
+				<li><strong>ZIP-fail:</strong> mugav kiireks otsimiseks ja lugemiseks ilma suurt arhiivi kettale lahti pakkimata.</li>
+			</ul>
+		</section>
+
+		<section class="help-section">
+			<h2>3. Sirvimine, otsing ja tekstifailiks salvestamine</h2>
+			<ul class="help-list">
+				<li><strong>Kuupõhine sirvimine:</strong> valides vestluse ja jättes otsisõna tühjaks, näidatakse sõnumeid ühe kuu kaupa alates vanimast kuust. Kuude vahel saad liikuda noolenuppude või kuu rippmenüüga.</li>
+				<li><strong>Otsing:</strong> otsisõna sisestamisel otsitakse kogu valitud vestlusest (kõikidest kuudest). Väli <strong>Kontekst</strong> määrab, mitu eelnevat ja järgnevat sõnumit iga vaste ümber kuvatakse (0–20).</li>
+				<li><strong>Teksti eksport (<code>plaintext/</code>):</strong> vestluse esmakordsel avamisel salvestatakse kogu vestlus loetava tekstifailina arhiivi kõrvale kausta <code>plaintext/</code>.</li>
+			</ul>
+		</section>
+
+		<section class="help-section">
+			<h2>4. Privaatsus ja sulgemine</h2>
+			<p>
+				Kogu andmetöötlus toimub kohalikult sinu arvutis aadressil <code>127.0.0.1</code> — ühtegi sõnumit ega faili internetti ei saadeta.
+				Kui sulged rakenduse brauseri vahelehe, sulgub taustaserver automaatselt umbes 10 sekundi pärast.
+			</p>
+		</section>
+	</article>
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>

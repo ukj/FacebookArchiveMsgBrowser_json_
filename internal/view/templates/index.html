@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FB Sõnumite Otsing</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+	<header class="top-bar">
+		<div class="top-brand">
+			<a class="brand-title" href="/">FB Sõnumite Otsing</a>
+			{{- if .Source.Ready}}
+			<span class="source-tag" title="{{.Source.Path}}">
+				{{- if .Source.IsZip}}ZIP: {{else}}Kaust: {{end}}{{.Source.Label -}}
+			</span>
+			{{- end}}
+		</div>
+		<nav class="top-nav">
+			<a class="nav-btn" href="/allikas">Vali allikas</a>
+			<a class="nav-btn" href="/abi">Abi</a>
+		</nav>
+	</header>
+
+	{{- if .MissingSource}}
+	<div class="alert">
+		<strong>Arhiivi ei leitud programmi kõrvalt.</strong>
+		Kausta <code>your_facebook_activity</code> ega Facebooki <code>.zip</code> arhiivi ei leitud programmi käivituskaustast.
+		Vali allpool arhiivi asukoht (nt <em>Allalaadimised</em> kaustast) või vaata <a class="alert-link" href="/abi">Abi lehelt</a>, kuidas programm ja arhiiv kokku tõsta.
+	</div>
+	{{- if .Picker}}
+	{{template "source_picker" .Picker}}
+	{{- end}}
+	{{- else}}
+	<form id="search-form" method="GET" action="/">
+		<label>
+			Tüüp
+			<select id="type-select" name="type">
+				{{- range .Types}}
+				<option value="{{.}}"{{if eq . $.SelectedType}} selected{{end}}>{{.}}</option>
+				{{- end}}
+			</select>
+		</label>
+
+		<label>
+			Vestlus
+			<select id="chat-select" name="chat">
+				<option value="">-- Vali vestlus --</option>
+				{{- range .Chats}}
+				<option value="{{.Folder}}"{{if eq .Folder $.SelectedChat}} selected{{end}}>{{.Label}}</option>
+				{{- end}}
+			</select>
+		</label>
+
+		<label>
+			Otsisõna
+			<input type="text" name="q" value="{{.Query}}" autofocus>
+		</label>
+
+		<label>
+			Kontekst
+			<input type="number" name="context" min="0" max="20" value="{{.Context}}">
+		</label>
+
+		<button type="submit">Otsi</button>
+	</form>
+
+	{{- if .SavedNotice}}
+	<div class="notice">{{.SavedNotice}}</div>
+	{{- end}}
+
+	{{- if .Error}}
+	<div class="alert">{{.Error}}</div>
+	{{- end}}
+
+	{{- if .Groups}}
+	<div class="results">
+		{{- if .Query}}
+		<p class="results-summary">
+			Leitud vasteid kokku: <strong>{{.MatchCount}}</strong>
+		</p>
+		{{- else if .Months}}
+		<div class="month-nav">
+			<p class="month-summary">
+				Kuu: <strong>{{.SelectedMonth}}</strong> ({{.ShownCount}} / {{.TotalMessages}} sõnumit)
+			</p>
+			<div class="month-controls">
+				{{- if .PrevMonthURL}}
+				<a class="month-btn" href="{{.PrevMonthURL}}">← Eelmine kuu</a>
+				{{- else}}
+				<span class="month-btn disabled">← Eelmine kuu</span>
+				{{- end}}
+				<form id="month-form" class="month-form" method="GET" action="/">
+					<input type="hidden" name="type" value="{{.SelectedType}}">
+					<input type="hidden" name="chat" value="{{.SelectedChat}}">
+					<input type="hidden" name="context" value="{{.Context}}">
+					<select id="month-select" name="month" aria-label="Vali kuu">
+						{{- range .Months}}
+						<option value="{{.Key}}"{{if eq .Key $.SelectedMonth}} selected{{end}}>{{.Key}} ({{.Count}})</option>
+						{{- end}}
+					</select>
+				</form>
+				{{- if .NextMonthURL}}
+				<a class="month-btn" href="{{.NextMonthURL}}">Järgmine kuu →</a>
+				{{- else}}
+				<span class="month-btn disabled">Järgmine kuu →</span>
+				{{- end}}
+			</div>
+		</div>
+		{{- end}}
+		{{- range .Groups}}
+		<div class="range-group">
+			{{- range .Messages}}
+			<div class="msg-row{{if .IsMatch}} match{{end}}">
+				<div class="meta">
+					<span class="sender">{{.Sender}}</span>
+					<span class="date">{{.FormattedDate}}</span>
+					{{- if .IsMatch}}
+					<span class="match-badge">[Vaste]</span>
+					{{- end}}
+				</div>
+				<div class="body">
+					{{- if .Content}}
+					<p class="text">{{.Content}}</p>
+					{{- end}}
+					{{- if .Photos}}
+					<div class="media-grid">
+						{{- range .Photos}}
+						<a href="{{.}}" target="_blank" rel="noreferrer"><img src="{{.}}" loading="lazy" alt="Foto"></a>
+						{{- end}}
+					</div>
+					{{- end}}
+					{{- if .Videos}}
+					<div class="media-grid">
+						{{- range .Videos}}
+						<video controls preload="metadata"><source src="{{.}}"></video>
+						{{- end}}
+					</div>
+					{{- end}}
+					{{- if .ShareLink}}
+					<p class="link"><a href="{{.ShareLink}}" target="_blank" rel="noreferrer">{{.ShareLink}}</a></p>
+					{{- end}}
+				</div>
+			</div>
+			{{- end}}
+		</div>
+		{{- end}}
+		{{- if and (not .Query) .Months}}
+		<div class="month-pager">
+			{{- if .PrevMonthURL}}
+			<a class="month-btn" href="{{.PrevMonthURL}}">← Eelmine kuu</a>
+			{{- else}}
+			<span class="month-btn disabled">← Eelmine kuu</span>
+			{{- end}}
+			{{- if .NextMonthURL}}
+			<a class="month-btn" href="{{.NextMonthURL}}">Järgmine kuu →</a>
+			{{- else}}
+			<span class="month-btn disabled">Järgmine kuu →</span>
+			{{- end}}
+		</div>
+		{{- end}}
+	</div>
+	{{- end}}
+	{{- end}}
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
