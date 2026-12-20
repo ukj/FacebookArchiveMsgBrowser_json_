@@ -1,5 +1,7 @@
 # fbMessages — Facebooki sõnumite arhiivi lehitseja ja otsing
 
+[LAADI PROGRAMM ALLA](https://github.com/ukj/FacebookArchiveMsgBrowser_json_/releases/tag/v2.0)
+
 Kohalik veebipõhine rakendus Facebooki JSON-ekspordi sõnumite sirvimiseks, otsimiseks ja tekstifailiks salvestamiseks.
 Kirjutatud puhtas Go standardteegis (ilma väliste sõltuvusteta) — üksik käivitatav fail, mis avab kasutajaliidese brauseris ja sulgub vahelehe sulgemisel automaatselt.
 
