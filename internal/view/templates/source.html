@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="et">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Vali allikas — FB Sõnumite Otsing</title>
+	<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container">
+	<header class="top-bar">
+		<div class="top-brand">
+			<a class="brand-title" href="/">FB Sõnumite Otsing</a>
+			{{- if .Source.Ready}}
+			<span class="source-tag" title="{{.Source.Path}}">
+				{{- if .Source.IsZip}}ZIP: {{else}}Kaust: {{end}}{{.Source.Label -}}
+			</span>
+			{{- end}}
+		</div>
+		<nav class="top-nav">
+			<a class="nav-btn" href="/">← Tagasi</a>
+			<a class="nav-btn" href="/abi">Abi</a>
+		</nav>
+	</header>
+
+	{{template "source_picker" .Picker}}
+</div>
+<script src="/static/app.js" defer></script>
+</body>
+</html>
